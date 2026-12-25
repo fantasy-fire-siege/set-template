@@ -1,0 +1,20 @@
+{
+  "name": "my-card-set",
+  "version": "0.1.0",
+  "description": "My Set — a Fantasy Fire Siege card set of my own. Rename the package (and the set code in set.json + game.ts) when you make it yours.",
+  "type": "module",
+  "license": "CC-BY-SA-4.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "card-pipeline check --game game.ts",
+    "render": "card-pipeline render --game game.ts",
+    "design": "card-pipeline design --game game.ts",
+    "press": "card-pipeline press --game game.ts"
+  },
+  "dependencies": {
+    "card-pipeline": "github:addiinnocent/card-pipeline",
+    "ffs-rules": "github:fantasy-fire-siege/ffs-rules"
+  }
+}

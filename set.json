@@ -1,0 +1,9 @@
+{
+  "code": "my-set",
+  "name": "My Set",
+  "blurb": "One line on what the set is — the game's set picker prints it.",
+  "version": "0.1.0",
+  "scriptVersion": 1,
+  "license": "CC-BY-SA-4.0",
+  "description": "My Set — a Fantasy Fire Siege card set of my own."
+}

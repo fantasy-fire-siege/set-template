@@ -1,0 +1,43 @@
+# My Set — every push: the set through the gate, then the faces re-printed
+# and published as a preview (docs/feat/set-repos.md). A stale print or a
+# card script issue fails the build.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  check-and-render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: install
+        run: npm install
+      - name: the gate — every card through the rules reader
+        run: npm run check
+      - name: render every face
+        run: npm run render
+      - name: no stale prints
+        run: git diff --exit-code -- print/ || (echo '::error::print/ is out of date — run npm run render and commit'; exit 1)
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: print
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: check-and-render
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
