@@ -1,5 +1,5 @@
 /**
- * My Set as a card-pipeline game (docs/feat/set-repos.md in the game
+ * My Set as a card-pipeline game (docs/SET-REPOS.md in the game
  * repository): the ONE place the pipeline learns this set's rules — its
  * cards (`cards.json`), how a text reads (the card script, `ffs-rules`),
  * what a legal proposal is (the gate) and what a designer has to know

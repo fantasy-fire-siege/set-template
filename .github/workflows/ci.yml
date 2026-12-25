@@ -1,5 +1,5 @@
 # My Set — every push: the set through the gate, then the faces re-printed
-# and published as a preview (docs/feat/set-repos.md). A stale print or a
+# and published as a preview (docs/SET-REPOS.md). A stale print or a
 # card script issue fails the build.
 name: ci
 on:
