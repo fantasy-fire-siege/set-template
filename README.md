@@ -32,6 +32,11 @@ npm run design -- --card "A New Card" --dry-run   # the model proposes
 | `game.ts` | The card-pipeline definition: the face, the design gate, the brief |
 | `.github/workflows/ci.yml` | Every push: the gate, a re-render, a Pages preview of the faces |
 
+When your set is LISTED in the network, it also ships its preview — the
+cover, the grid-page pictures (`docs/pages/`), the print-ready PDF
+(`docs/<code>.pdf`) and a `CARDS.md` index — built by the game's
+`scripts/build-set-preview.mjs` (docs/SET-REPOS.md, "Publish a set").
+
 ## The rules of the game
 
 - **A card's rules text is written in the card script** — a small, strict
